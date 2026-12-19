@@ -1,6 +1,7 @@
 package com.example.clinic.service;
 
 import com.example.clinic.model.Appointment;
+import com.example.clinic.model.AppointmentStatus;
 import com.example.clinic.repository.AppointmentRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,7 +26,18 @@ public class AppointmentService {
         if (appointment == null) {
             throw new IllegalArgumentException("Appointment must not be null");
         }
+        if (appointment.getDoctor() == null || appointment.getAppointmentTime() == null) {
+            throw new IllegalArgumentException("Doctor and appointment time are required");
+        }
 
+        boolean taken = appointmentRepository.existsByDoctor_IdAndAppointmentTimeAndStatus(
+                appointment.getDoctor().getId(),
+                appointment.getAppointmentTime(),
+                AppointmentStatus.SCHEDULED);
+
+        if (taken) {
+            throw new IllegalStateException("Doctor already has an appointment at this time");
+        }
         return appointmentRepository.save(appointment);
     }
 

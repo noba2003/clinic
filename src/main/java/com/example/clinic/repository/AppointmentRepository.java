@@ -51,6 +51,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     List<Appointment> findByAppointmentTimeBetween(Instant start, Instant end);
 
-    boolean existsByDoctor_IdAndAppointmentTime(Integer doctorId, Instant appointmentTime);
-
+    boolean existsByDoctor_IdAndAppointmentTimeAndStatus(
+            Integer doctorId, Instant appointmentTime, AppointmentStatus status);
 }
