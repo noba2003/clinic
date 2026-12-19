@@ -3,7 +3,6 @@ package com.example.clinic.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -27,7 +26,7 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false)
-    private roleEnum role =roleEnum.RECEPTIONIST;
+    private UserRole role = UserRole.RECEPTIONIST;
 
 
     @Column(name = "is_active", nullable = false)

@@ -1,5 +1,5 @@
 package com.example.clinic.model;
 
-public enum roleEnum {
+public enum UserRole {
     ADMIN, DOCTOR, RECEPTIONIST
 }

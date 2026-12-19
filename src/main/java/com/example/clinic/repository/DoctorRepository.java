@@ -75,7 +75,7 @@ Optional<DoctorAppointmentCountDTO> findDoctorWithAppointmentCount(@Param("docto
         SELECT a.id
         FROM Appointment a
         WHERE a.doctor = d
-        AND a.status = 'SCHEDULED'
+        AND a.status = com.example.clinic.model.AppointmentStatus.SCHEDULED
         AND a.appointmentTime < :endTime
         AND a.appointmentTime >= :startTime
     )

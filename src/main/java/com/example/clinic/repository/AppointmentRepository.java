@@ -1,9 +1,6 @@
 package com.example.clinic.repository;
 
-import com.example.clinic.model.Appointment;
-import com.example.clinic.model.Doctor;
-import com.example.clinic.model.Patient;
-import com.example.clinic.model.Service;
+import com.example.clinic.model.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -35,7 +32,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
             @Param("doctor") Doctor doctor,
             @Param("service") Service service,
             @Param("appointmentTime") Instant appointmentTime,
-            @Param("status") String status,
+            @Param("status") AppointmentStatus status,
             @Param("notes") String notes
     );
 
@@ -44,7 +41,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
 
     List<Appointment> findByDoctorId(Integer doctorId);
 
-    List<Appointment> findByPatientIdAndStatus(Integer patientId, String status);
+    List<Appointment> findByPatientIdAndStatus(Integer patientId, AppointmentStatus status);
 
     List<Appointment> findByDoctor_IdOrderByAppointmentTimeAsc(Integer doctorId);
 
