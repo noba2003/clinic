@@ -24,10 +24,10 @@ public class AppointmentService {
     public Appointment saveAppointment(Appointment appointment) {
 
         if (appointment == null) {
-        //    throw new IllegalArgumentException("Appointment must not be null");
+          throw new IllegalArgumentException("Appointment must not be null");
         }
         if (appointment.getDoctor() == null || appointment.getAppointmentTime() == null) {
-           // throw new IllegalArgumentException("Doctor and appointment time are required");
+           throw new IllegalArgumentException("Doctor and appointment time are required");
         }
 
         boolean taken = appointmentRepository.existsByDoctor_IdAndAppointmentTimeAndStatus(
@@ -36,7 +36,7 @@ public class AppointmentService {
                 AppointmentStatus.SCHEDULED);
 
         if (taken) {
-           // throw new IllegalStateException("Doctor already has an appointment at this time");
+            throw new IllegalStateException("Doctor already has an appointment at this time");
         }
         return appointmentRepository.save(appointment);
     }
