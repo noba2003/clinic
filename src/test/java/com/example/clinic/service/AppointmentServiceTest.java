@@ -61,4 +61,21 @@ class AppointmentServiceTest {
 
         assertSame(appointment, appointmentService.saveAppointment(appointment));
     }
+
+    @Test
+    void updateAppointment_throwsWhenNewSlotTaken() {
+        Appointment existing = newAppointment();
+        existing.setId(5);
+
+        Appointment changes = newAppointment();
+        changes.setAppointmentTime(Instant.parse("2026-12-20T08:00:00Z"));
+
+        when(appointmentRepository.findById(5)).thenReturn(java.util.Optional.of(existing));
+        when(appointmentRepository.existsByDoctor_IdAndAppointmentTimeAndStatusAndIdNot(
+                1, changes.getAppointmentTime(), AppointmentStatus.SCHEDULED, 5))
+                .thenReturn(true);
+
+        assertThrows(IllegalStateException.class,
+                () -> appointmentService.updateAppointment(5, changes));
+    }
 }

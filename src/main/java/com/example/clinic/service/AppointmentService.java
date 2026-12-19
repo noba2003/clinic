@@ -64,21 +64,37 @@ public class AppointmentService {
     }
 
     @Transactional
-    public int updateAppointmentById(Appointment appointment) {
-        if (appointment == null) {
-            throw new IllegalArgumentException("Appointment must not be null");
-
+    public Appointment updateAppointment(Integer id, Appointment changes) {
+        if (id == null || changes == null) {
+            throw new IllegalArgumentException("Id and appointment must not be null");
+        }
+        if (changes.getDoctor() == null || changes.getAppointmentTime() == null
+                || changes.getStatus() == null) {
+            throw new IllegalArgumentException("Doctor, time and status are required");
         }
 
-        return appointmentRepository.updateAppointmentById(
-                appointment.getId(),
-                appointment.getPatient(),
-                appointment.getDoctor(),
-                appointment.getService(),
-                appointment.getAppointmentTime(),
-                appointment.getStatus(),
-                appointment.getNotes()
-        );
-    }
+        Appointment existing = appointmentRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("Appointment not found with id: " + id));
 
+        if (changes.getStatus() == AppointmentStatus.SCHEDULED) {
+            boolean taken = appointmentRepository
+                    .existsByDoctor_IdAndAppointmentTimeAndStatusAndIdNot(
+                            changes.getDoctor().getId(),
+                            changes.getAppointmentTime(),
+                            AppointmentStatus.SCHEDULED,
+                            id);
+            if (taken) {
+                throw new IllegalStateException("Doctor already has an appointment at this time");
+            }
+        }
+
+        existing.setPatient(changes.getPatient());
+        existing.setDoctor(changes.getDoctor());
+        existing.setService(changes.getService());
+        existing.setAppointmentTime(changes.getAppointmentTime());
+        existing.setStatus(changes.getStatus());
+        existing.setNotes(changes.getNotes());
+
+        return existing;
+    }
 }

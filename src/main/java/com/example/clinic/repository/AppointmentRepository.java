@@ -14,29 +14,8 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
     @Query("DELETE FROM Appointment a WHERE a.id = :id")
     int deleteAppointmentById(@Param("id") Integer id);
 
-    @Modifying
-    @Query("""
-                UPDATE Appointment a
-                SET a.patient = :patient,
-                    a.doctor = :doctor,
-                    a.service = :service,
-                    a.appointmentTime = :appointmentTime,
-                    a.status = :status,
-                    a.notes = :notes,
-                    a.updatedAt = CURRENT_TIMESTAMP
-                WHERE a.id = :id
-            """)
-    int updateAppointmentById(
-            @Param("id") Integer id,
-            @Param("patient") Patient patient,
-            @Param("doctor") Doctor doctor,
-            @Param("service") Service service,
-            @Param("appointmentTime") Instant appointmentTime,
-            @Param("status") AppointmentStatus status,
-            @Param("notes") String notes
-    );
-
-
+    boolean existsByDoctor_IdAndAppointmentTimeAndStatusAndIdNot(
+            Integer doctorId, Instant appointmentTime, AppointmentStatus status, Integer id);
     List<Appointment> findByPatientId(Integer patientId);
 
     List<Appointment> findByDoctorId(Integer doctorId);
