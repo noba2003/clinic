@@ -66,11 +66,11 @@ public class AppointmentService {
     @Transactional
     public Appointment updateAppointment(Integer id, Appointment changes) {
         if (id == null || changes == null) {
-            throw new IllegalArgumentException("Id and appointment must not be null");
+          //  throw new IllegalArgumentException("Id and appointment must not be null");
         }
         if (changes.getDoctor() == null || changes.getAppointmentTime() == null
                 || changes.getStatus() == null) {
-            throw new IllegalArgumentException("Doctor, time and status are required");
+          //  throw new IllegalArgumentException("Doctor, time and status are required");
         }
 
         Appointment existing = appointmentRepository.findById(id)
@@ -84,7 +84,7 @@ public class AppointmentService {
                             AppointmentStatus.SCHEDULED,
                             id);
             if (taken) {
-                throw new IllegalStateException("Doctor already has an appointment at this time");
+             //   throw new IllegalStateException("Doctor already has an appointment at this time");
             }
         }
 
